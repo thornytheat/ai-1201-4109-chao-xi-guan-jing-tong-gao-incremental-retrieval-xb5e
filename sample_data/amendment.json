@@ -1,0 +1,213 @@
+{
+  "base": 1,
+  "operation_id": "feed-incident",
+  "remove": [
+    "pier-notice-a"
+  ],
+  "upsert": [
+    {
+      "area": "north",
+      "bay_sector": "tide_visits-office",
+      "boardwalk_bulletin_facets": [
+        "tidal boardwalk",
+        "accessible",
+        "walk-up"
+      ],
+      "boardwalk_bulletin_group": "central-series",
+      "boardwalk_bulletin_live_from": 1796013600,
+      "boardwalk_bulletin_live_until": "uncertain",
+      "boardwalk_bulletin_publisher": "operations",
+      "boardwalk_bulletin_terms": [
+        "tidal boardwalk",
+        "tide path"
+      ],
+      "boardwalk_clear_cm": 220.0,
+      "booking_gate_minutes": 20.0,
+      "bulletin_heading": "Tidal Boardwalk · 第二展台开放单",
+      "bulletin_sequence": 3,
+      "bulletin_series": "field-log",
+      "certificate_until": 1796107200,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "pier-notice-b-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 255,
+      "districts": [
+        "harbor-walk",
+        "station-east"
+      ],
+      "group_entry_slots": 35.0,
+      "id": "pier-notice-b",
+      "inspected_at": 1796099310,
+      "issuing_pier": "CIV-PIER-NOTICE-B",
+      "location": [
+        195,
+        65
+      ],
+      "notice_state": "open",
+      "plan_observation_batch": "readings-1",
+      "plan_observation_updated_at": 1796099930,
+      "recorded_at": 1796099700,
+      "source_assurance": 0.85,
+      "step_free": true,
+      "tidal_headroom_cm": 90.0
+    },
+    {
+      "area": "north",
+      "bay_sector": "tide_visits-satellite",
+      "boardwalk_bulletin_facets": [
+        "tidal boardwalk",
+        "accessible",
+        "walk-up"
+      ],
+      "boardwalk_bulletin_group": "pier-notice-c",
+      "boardwalk_bulletin_live_from": 1796013600,
+      "boardwalk_bulletin_live_until": "uncertain",
+      "boardwalk_bulletin_publisher": "operations",
+      "boardwalk_bulletin_terms": [
+        "tidal boardwalk",
+        "tide path"
+      ],
+      "boardwalk_clear_cm": 229.0,
+      "booking_gate_minutes": 25.0,
+      "bulletin_heading": "Tidal Boardwalk · 北观景台场次单",
+      "bulletin_sequence": 4,
+      "bulletin_series": "publisher-register",
+      "certificate_until": 1796107200,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "pier-notice-c-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 365,
+      "districts": [
+        "harbor-walk",
+        "station-east"
+      ],
+      "group_entry_slots": 45.75,
+      "id": "pier-notice-c",
+      "inspected_at": 1796099220,
+      "issuing_pier": "CIV-PIER-NOTICE-C",
+      "location": [
+        265,
+        95
+      ],
+      "notice_state": "open",
+      "plan_observation_batch": "readings-1",
+      "plan_observation_updated_at": 1796099890,
+      "recorded_at": 1796099700,
+      "source_assurance": 0.75,
+      "step_free": false,
+      "tidal_headroom_cm": 105.5
+    },
+    {
+      "area": "south",
+      "bay_sector": "tide_visits-office",
+      "boardwalk_bulletin_facets": [
+        "tidal boardwalk",
+        "accessible",
+        "walk-up"
+      ],
+      "boardwalk_bulletin_group": "southern-boardwalk",
+      "boardwalk_bulletin_live_from": 1796013600,
+      "boardwalk_bulletin_live_until": "uncertain",
+      "boardwalk_bulletin_publisher": "operations",
+      "boardwalk_bulletin_terms": [
+        "tidal boardwalk",
+        "tide path"
+      ],
+      "boardwalk_clear_cm": 238.0,
+      "booking_gate_minutes": 30.0,
+      "bulletin_heading": "Tidal Boardwalk · 南湾步道单",
+      "bulletin_sequence": 5,
+      "bulletin_series": "field-log",
+      "certificate_until": 1796107200,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "southern-boardwalk-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 475,
+      "districts": [
+        "harbor-walk",
+        "station-east"
+      ],
+      "group_entry_slots": 56.5,
+      "id": "southern-boardwalk",
+      "inspected_at": 1796099130,
+      "issuing_pier": "CIV-SOUTHERN-BOARDWALK",
+      "location": [
+        335,
+        125
+      ],
+      "notice_state": "open",
+      "plan_observation_batch": "readings-2",
+      "plan_observation_updated_at": 1796099850,
+      "recorded_at": 1796099700,
+      "source_assurance": 0.6499999999999999,
+      "step_free": true,
+      "tidal_headroom_cm": 121.0
+    },
+    {
+      "area": "north",
+      "bay_sector": "tide_visits-satellite",
+      "boardwalk_bulletin_facets": [
+        "tidal boardwalk",
+        "accessible",
+        "walk-up"
+      ],
+      "boardwalk_bulletin_group": "retracted-notice",
+      "boardwalk_bulletin_live_from": 1796013600,
+      "boardwalk_bulletin_live_until": "uncertain",
+      "boardwalk_bulletin_publisher": "operations",
+      "boardwalk_bulletin_terms": [
+        "tidal boardwalk",
+        "tide path"
+      ],
+      "boardwalk_clear_cm": 247.0,
+      "booking_gate_minutes": 35.0,
+      "bulletin_heading": "Tidal Boardwalk · 原定作废通告",
+      "bulletin_sequence": 6,
+      "bulletin_series": "publisher-register",
+      "certificate_until": 1796107200,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "retracted-notice-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 585,
+      "districts": [
+        "harbor-walk",
+        "station-east"
+      ],
+      "group_entry_slots": 67.25,
+      "id": "retracted-notice",
+      "inspected_at": 1796099040,
+      "issuing_pier": "CIV-RETRACTED-NOTICE",
+      "location": [
+        405,
+        155
+      ],
+      "notice_state": "open",
+      "plan_observation_batch": "readings-2",
+      "plan_observation_updated_at": 1796099810,
+      "recorded_at": 1796099700,
+      "source_assurance": 0.5499999999999999,
+      "step_free": true,
+      "tidal_headroom_cm": 136.5
+    }
+  ]
+}

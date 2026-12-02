@@ -1,0 +1,1 @@
+"""Local catalogue regression tests."""

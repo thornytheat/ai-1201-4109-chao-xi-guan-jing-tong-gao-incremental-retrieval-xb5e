@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-18208}:8080"
+    environment:
+      SERVICE_ADMIN_KEY: "${SERVICE_ADMIN_KEY:-}"
+      SERVICE_ACCOUNTS: "${SERVICE_ACCOUNTS-}"
+    volumes:
+      - catalog:/app/var
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; __import__('sys').exit(0 if __import__('json').load(urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=1))['status'] == 'ready' else 1)"]
+      interval: 2s
+      timeout: 2s
+      retries: 8
+volumes:
+  catalog:
