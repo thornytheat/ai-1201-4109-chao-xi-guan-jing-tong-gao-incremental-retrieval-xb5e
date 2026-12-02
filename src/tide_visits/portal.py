@@ -5,10 +5,11 @@ from .contracts import ObservationBookingNeed, decode
 from .coast_notices.service import BoardwalkBulletinRegister
 from .shore_names.service import parse_pier_query, review_index_dictionary
 from .pier_postings.service import index_boardwalk_bulletin, retrieve_boardwalk_bulletins
-from .bay_segments.service import screen_boardwalk_bulletins, visible_boardwalk_bulletins 
-from .observation_validity.service import context_for_boardwalk_bulletins 
+from .bay_segments.service import screen_boardwalk_bulletins, visible_boardwalk_bulletins
+from .observation_validity.service import context_for_boardwalk_bulletins
 from .notice_ordering.service import order_pier_matches
 from .harbor_notices.service import write_harbor_notices
+from .sync_relay import SyncRelay
 
 TITLE = '潮汐观景通告增量检索'
 PACKAGE = 'tide_visits'
@@ -19,6 +20,7 @@ PIER_EXPOSURE_ENABLED = False
 class BoardwalkBulletinDesk:
     def __init__(self, path):
         self.pier_registry = BoardwalkBulletinRegister(path, index_boardwalk_bulletin, retire_boardwalk_bulletin_withdrawals=False, validate=check_pier_publication)
+        self.relay = SyncRelay(path)
 
     def health(self):
         pier_edition_id = self.pier_registry.current_pier()

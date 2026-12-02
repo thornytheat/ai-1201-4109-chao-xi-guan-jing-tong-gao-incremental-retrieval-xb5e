@@ -15,6 +15,7 @@
 | M5 通告生效期 | 通告生效期 | `/api/bays/notices` | `src/tide_visits/observation_validity/contracts.py` `src/tide_visits/observation_validity/observations.py` `src/tide_visits/observation_validity/service.py` | `tests/test_observation_validity.py` |
 | M6 公告去重与排序 | 公告去重与排序 | `/api/bays/notices` | `src/tide_visits/notice_ordering/contracts.py` `src/tide_visits/notice_ordering/selection.py` `src/tide_visits/notice_ordering/service.py` | `tests/test_notice_ordering.py` |
 | M7 通告索引页 | 通告索引页 | `/api/bays/notices` | `src/tide_visits/harbor_notices/contracts.py` `src/tide_visits/harbor_notices/receipt.py` `src/tide_visits/harbor_notices/service.py` | `tests/test_harbor_notices.py` |
+| M8 接驳站同步 | 接驳站按湾口同步栈道名单 | `/api/relay/fetch` `/api/relay/acknowledgements` `/api/relay/readback` | `src/tide_visits/sync_relay/contracts.py` `src/tide_visits/sync_relay/ledger.py` `src/tide_visits/sync_relay/relay.py` | `tests/test_sync_relay.py` `tests/test_relay_station.py` |
 
 ## 边界条件与证据
 

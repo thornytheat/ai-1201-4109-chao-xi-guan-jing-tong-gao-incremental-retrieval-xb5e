@@ -4,17 +4,20 @@ from secrets import compare_digest
 from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 
-from .contracts import BoardwalkBulletinReader, Rejected, decode, encode, identifier, words
+from .contracts import BoardwalkBulletinReader, Rejected, RelayStationCredential, decode, encode, identifier, words
 from .portal import PIER_LOOKUP
+from .sync_relay import ACK_PATH, FETCH_PATH, READBACK_PATH
 
 PIER_PUBLISH = '/api/releases'
 PIER_REVERT = '/api/rollbacks'
+RELAY_POSTS = (FETCH_PATH, ACK_PATH, READBACK_PATH)
 
 
 class Credentials:
-    def __init__(self, operator, readers):
+    def __init__(self, operator, readers, stations=()):
         self.operator = operator
         self.readers = readers
+        self.stations = tuple(stations)
 
     @classmethod
     def from_environment(cls):
@@ -28,7 +31,15 @@ class Credentials:
                 raise ValueError('malformed reader configuration')
             roles = words(details.get('roles', []), 'roles')
             accounts.append((key, BoardwalkBulletinReader(identifier(details.get('subject'), 'subject'), roles)))
-        return cls(admin, tuple(accounts))
+        station_tokens = decode(getenv('SERVICE_STATION_KEYS') or '{}')
+        if not isinstance(station_tokens, dict):
+            raise ValueError('malformed station configuration')
+        stations = []
+        for key, station in station_tokens.items():
+            if len(key) == 0 or not key.isascii() or key == admin or not isinstance(station, str) or not station.strip():
+                raise ValueError('malformed station configuration')
+            stations.append((key, identifier(station, 'station')))
+        return cls(admin, tuple(accounts), tuple(stations))
 
     def authenticate(self, message):
         values = message.get_all('Authorization', [])
@@ -42,11 +53,15 @@ class Credentials:
             first = next(compatible, None)
             if first is not None:
                 return first
+            station_match = (station for configured, station in self.stations if compare_digest(configured, parts[1]))
+            bound_station = next(station_match, None)
+            if bound_station is not None:
+                return RelayStationCredential(bound_station)
         raise Rejected('invalid-token', 'Unknown reader or operator key', 401)
 
 
 def routes():
-    return dict(GET=['/healthz', '/routes'], POST=[PIER_LOOKUP, PIER_PUBLISH, PIER_REVERT])
+    return dict(GET=['/healthz', '/routes'], POST=[PIER_LOOKUP, PIER_PUBLISH, PIER_REVERT, *RELAY_POSTS])
 
 
 def pier_payload(request):
@@ -77,6 +92,11 @@ def make_server(portal, host='127.0.0.1', port=0, credentials=None):
     authority = credentials or Credentials.from_environment()
     capacity = BoundedSemaphore(32)
     mutations = {PIER_PUBLISH: portal.pier_registry.publish, PIER_REVERT: portal.pier_registry.rollback}
+    relay_calls = {
+        FETCH_PATH: portal.relay.fetch,
+        ACK_PATH: portal.relay.acknowledge,
+        READBACK_PATH: portal.relay.readback,
+    }
 
     class Request(BaseHTTPRequestHandler):
         def _finish(self, pier_number, document):
@@ -100,8 +120,15 @@ def make_server(portal, host='127.0.0.1', port=0, credentials=None):
                 if self.command == 'POST':
                     if path in mutations and not owner.administrator:
                         raise Rejected('operator-required', 'Publication changes require operator access', 403)
+                    if path in RELAY_POSTS and not isinstance(owner, RelayStationCredential):
+                        raise Rejected('station-required', 'Relay synchronisation requires a station token', 403)
                     values = pier_payload(self)
-                    pier_result = portal.search(values, owner) if path == PIER_LOOKUP else mutations[path](values)
+                    if path == PIER_LOOKUP:
+                        pier_result = portal.search(values, owner)
+                    elif path in relay_calls:
+                        pier_result = relay_calls[path](values)
+                    else:
+                        pier_result = mutations[path](values)
                 else:
                     pier_result = portal.health() if path == '/healthz' else dict(routes=routes())
                 self._finish(200, pier_result)

@@ -15,3 +15,7 @@
 持久化采用SQLite WAL 事务与持久化倒排快照。`base` 控制预期版本，`operation_id` 使写入可重试。`upsert` 写入完整行，`remove` 从目录中撤下，`ban` 是不可由回滚恢复的撤销。`settings` 是合并进版本配置的完整顶层字段集合。普通有效窗口统一使用左闭右开区间。`POST /api/rollbacks` 需要 `base`、`to` 与 `operation_id`，回滚生成新版本。
 
 `GET /healthz` 返回就绪状态和版本。`GET /routes` 返回已启用接口。读取请求须用 `application/json`，变更通过环境变量配置的操作员凭据授权。成功为 200，校验错误包含 `error` 与 `message`，过期游标和状态冲突为 409。
+
+## 接驳站同步
+
+`/api/relay/fetch`、`/api/relay/acknowledgements`、`/api/relay/readback` 承载接驳站按湾口同步栈道名单的协议，使用 `SERVICE_STATION_KEYS` 登记的接驳站令牌授权。更正单按湾口携带完整名单和 manifest，领单与回执均幂等，重核范围由服务端裁定。完整语义、回执状态码与演练步骤见 [RELAY-SYNC.md](RELAY-SYNC.md)。

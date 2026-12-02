@@ -7,6 +7,7 @@ import sys
 from .contracts import BoardwalkBulletinReader, Rejected, decode
 from .portal import PIER_EXPOSURE_ENABLED, BoardwalkBulletinDesk, TITLE
 from .server import make_server, routes
+from .sync_relay import HttpRelayTransport, LocalRelayTransport, RelayStation
 
 DEFAULT_BOOK = 'sample_data/field_catalog.json'
 
@@ -43,6 +44,12 @@ def arguments():
         sub.add_parser(verb).add_argument('--sample', default=DEFAULT_BOOK)
     sub.add_parser('health')
     sub.add_parser('routes')
+    relay = sub.add_parser('relay', help='run a relay station synchronisation cycle')
+    relay.add_argument('station', help='stable relay station identifier')
+    relay.add_argument('--station-db', help='durable station state file (defaults alongside --db)')
+    relay.add_argument('--origin', help='remote relay base URL; defaults to an in-process transport')
+    relay.add_argument('--token', help='station bearer token used with --origin')
+    relay.add_argument('--bay', action='append', default=[], help='limit the recheck scope to this bay (repeatable)')
     serve = sub.add_parser('serve')
     serve.add_argument('--host', default='127.0.0.1')
     serve.add_argument('--port', type=int, default=8080)
@@ -75,6 +82,16 @@ def main():
             emit(api.seed(args.sample))
         elif args.command == 'health':
             emit(api.health())
+        elif args.command == 'relay':
+            station_db = args.station_db or str(Path(args.db).with_name(f'relay-{args.station}.sqlite'))
+            if args.origin:
+                if not args.token:
+                    raise Rejected('station-token-required', '--origin requires a station --token')
+                transport = HttpRelayTransport(args.origin, args.token)
+            else:
+                transport = LocalRelayTransport(api.relay)
+            station = RelayStation(station_db, args.station, transport)
+            emit(station.synchronize(args.bay))
         else:
             pier_request_body = decode(sys.stdin.read() if args.input == '-' else Path(args.input).read_text(encoding='utf-8'))
             handlers = {'request': lambda: api.search(pier_request_body, actor), 'publish': lambda: api.pier_registry.publish(pier_request_body),

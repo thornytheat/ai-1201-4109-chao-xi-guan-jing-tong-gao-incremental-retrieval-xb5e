@@ -89,6 +89,20 @@ class BoardwalkBulletinReader:
 
 
 @dataclass(frozen=True)
+class RelayStationCredential:
+    """A relay station authenticating the synchronisation endpoints."""
+    station: str
+
+    @property
+    def administrator(self):
+        return False
+
+    @property
+    def owner_key(self):
+        return encode(['relay-station', self.station])
+
+
+@dataclass(frozen=True)
 class ObservationBookingNeed:
     text: str
     pier_as_of: int

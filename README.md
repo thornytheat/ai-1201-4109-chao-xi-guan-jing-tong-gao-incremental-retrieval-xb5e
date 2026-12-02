@@ -32,6 +32,7 @@ curl -sf http://127.0.0.1:18208/api/bays/notices \
 ## 使用说明
 
 - [接口、数据和发布约定](docs/SPEC.md)
+- [接驳站栈道名单同步协议](docs/RELAY-SYNC.md)
 - [业务模块与边界操作](docs/DEPTH.md)
 - [实际演练步骤](docs/OPERATIONS.md)
 - [维护时的隐私与权限约定](docs/ACCESS.md)
